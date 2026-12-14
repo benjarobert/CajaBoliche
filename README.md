@@ -82,6 +82,12 @@ Entrar a `http://localhost:3000`. El back sirve el front con `express.static`, a
 
 6 tablas (`usuario`, `producto`, `entrada`, `caja`, `venta`, `venta_item`), 3 triggers, 7 procedimientos almacenados y 2 vistas.
 
+### Diagrama entidad-relación
+
+![DER del sistema de ventas de boliche](db/DER.svg)
+
+El diagrama está hecho a partir del mismo esquema que crea `db/script.sql`: las 6 entidades con sus tipos, las claves foráneas y todas las restricciones `CHECK` y `UNIQUE`. La línea punteada entre `entrada` y `venta` marca la única relación opcional: una venta solo tiene entrada si se pagó con una.
+
 Todo está en un único archivo, `db/script.sql`, dividido en siete secciones numeradas y comentadas en castellano:
 
 | Sección | Qué hace |

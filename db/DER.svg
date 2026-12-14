@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 1692" width="1700" height="1692" role="img" aria-label="Diagrama entidad-relacion del sistema de ventas de boliche">
+<rect width="1700" height="1692" fill="#F7F6F2"/>
+<text x="40" y="82" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="34" font-weight="700" fill="#17202E">DER · Sistema de ventas de boliche</text>
+<text x="40" y="112" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" fill="#5A6473">6 entidades · Microsoft SQL Server · generado desde db/script.sql · cardinalidades 1 / N / 0..1</text>
+<rect x="960" y="40" width="700" height="96" rx="10" fill="#FFFFFF" stroke="#C9CEd6" stroke-width="1.5"/>
+<text x="982" y="66" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#17202E">Convenciones</text>
+<text x="982" y="90" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" fill="#5A6473"><tspan fill="#C2410C" font-weight="700">PK</tspan> clave primaria · <tspan fill="#1D4ED8" font-weight="700">FK</tspan> clave foránea · <tspan fill="#15803D" font-weight="700">UQ</tspan> unique · <tspan fill="#B45309" font-weight="700">●</tspan> la mantiene un trigger</text>
+<text x="982" y="112" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" fill="#5A6473">Dinero: DECIMAL(12,2) · Timestamps: DATETIME2 · Fechas: DATE</text>
+<text x="982" y="130" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" fill="#5A6473">Línea punteada = relación opcional (admite NULL)</text>
+<g>
+  <rect x="40" y="200" width="500" height="256" rx="10" fill="#FFFFFF" stroke="#C9CEd6" stroke-width="1.5"/>
+  <path d="M40 210 a10 10 0 0 1 10 -10 h480 a10 10 0 0 1 10 10 v36 h-500 z" fill="#1E2A44"/>
+  <text x="60" y="230" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">usuario</text>
+  <text x="58" y="266" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#C2410C">PK</text>
+  <text x="92" y="266" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">id</text>
+  <text x="522" y="266" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">INT IDENTITY</text>
+  <line x1="41" y1="276" x2="539" y2="276" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="92" y="296" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">nombre</text>
+  <text x="522" y="296" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">NVARCHAR(100)</text>
+  <line x1="41" y1="306" x2="539" y2="306" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="92" y="326" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">pin_hash</text>
+  <text x="522" y="326" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">VARCHAR(255)</text>
+  <line x1="41" y1="336" x2="539" y2="336" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="92" y="356" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">barra</text>
+  <text x="522" y="356" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">VARCHAR(10)</text>
+  <line x1="41" y1="366" x2="539" y2="366" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="92" y="386" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">rol</text>
+  <text x="522" y="386" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">VARCHAR(20)</text>
+  <line x1="41" y1="396" x2="539" y2="396" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="92" y="416" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">activo</text>
+  <text x="522" y="416" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">BIT</text>
+  <line x1="41" y1="426" x2="539" y2="426" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="92" y="446" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">creado_en</text>
+  <text x="522" y="446" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">DATETIME2</text>
+</g>
+<g>
+  <rect x="600" y="200" width="500" height="256" rx="10" fill="#FFFFFF" stroke="#C9CEd6" stroke-width="1.5"/>
+  <path d="M600 210 a10 10 0 0 1 10 -10 h480 a10 10 0 0 1 10 10 v36 h-500 z" fill="#1E2A44"/>
+  <text x="620" y="230" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">entrada</text>
+  <text x="618" y="266" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#C2410C">PK</text>
+  <text x="652" y="266" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">id</text>
+  <text x="1082" y="266" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">INT IDENTITY</text>
+  <line x1="601" y1="276" x2="1099" y2="276" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="618" y="296" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#15803D">UQ</text>
+  <text x="652" y="296" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">codigo</text>
+  <text x="1082" y="296" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">VARCHAR(50)</text>
+  <line x1="601" y1="306" x2="1099" y2="306" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="652" y="326" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">tipo_acceso</text>
+  <text x="1082" y="326" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">VARCHAR(10)</text>
+  <line x1="601" y1="336" x2="1099" y2="336" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="652" y="356" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">monto_consumible</text>
+  <text x="1082" y="356" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">DECIMAL(12,2)</text>
+  <line x1="601" y1="366" x2="1099" y2="366" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="652" y="386" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">saldo_actual</text>
+  <text x="1082" y="386" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">DECIMAL(12,2)</text>
+  <line x1="601" y1="396" x2="1099" y2="396" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="652" y="416" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">estado</text>
+  <text x="1082" y="416" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">VARCHAR(10)</text>
+  <line x1="601" y1="426" x2="1099" y2="426" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="652" y="446" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">creada_en</text>
+  <text x="1082" y="446" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">DATETIME2</text>
+</g>
+<g>
+  <rect x="1160" y="200" width="500" height="316" rx="10" fill="#FFFFFF" stroke="#C9CEd6" stroke-width="1.5"/>
+  <path d="M1160 210 a10 10 0 0 1 10 -10 h480 a10 10 0 0 1 10 10 v36 h-500 z" fill="#1E2A44"/>
+  <text x="1180" y="230" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">producto</text>
+  <text x="1178" y="266" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#C2410C">PK</text>
+  <text x="1212" y="266" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">id</text>
+  <text x="1642" y="266" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">INT IDENTITY</text>
+  <line x1="1161" y1="276" x2="1659" y2="276" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="1212" y="296" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">nombre</text>
+  <text x="1642" y="296" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">NVARCHAR(100)</text>
+  <line x1="1161" y1="306" x2="1659" y2="306" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="1212" y="326" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">sabor</text>
+  <text x="1642" y="326" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">NVARCHAR(50)</text>
+  <line x1="1161" y1="336" x2="1659" y2="336" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="1212" y="356" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">tamanio</text>
+  <text x="1642" y="356" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">NVARCHAR(50)</text>
+  <line x1="1161" y1="366" x2="1659" y2="366" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="1212" y="386" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">categoria</text>
+  <text x="1642" y="386" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">NVARCHAR(50)</text>
+  <line x1="1161" y1="396" x2="1659" y2="396" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="1212" y="416" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">precio</text>
+  <text x="1642" y="416" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">DECIMAL(12,2)</text>
+  <line x1="1161" y1="426" x2="1659" y2="426" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="1212" y="446" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">stock</text>
+  <text x="1642" y="446" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">INT</text>
+  <line x1="1161" y1="456" x2="1659" y2="456" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="1212" y="476" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">barra</text>
+  <text x="1642" y="476" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">VARCHAR(10)</text>
+  <line x1="1161" y1="486" x2="1659" y2="486" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="1212" y="506" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">activo</text>
+  <text x="1642" y="506" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">BIT</text>
+</g>
+<g>
+  <rect x="40" y="640" width="500" height="316" rx="10" fill="#FFFFFF" stroke="#C9CEd6" stroke-width="1.5"/>
+  <path d="M40 650 a10 10 0 0 1 10 -10 h480 a10 10 0 0 1 10 10 v36 h-500 z" fill="#1E2A44"/>
+  <text x="60" y="670" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">caja</text>
+  <text x="58" y="706" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#C2410C">PK</text>
+  <text x="92" y="706" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">id</text>
+  <text x="522" y="706" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">INT IDENTITY</text>
+  <line x1="41" y1="716" x2="539" y2="716" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="92" y="736" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">barra</text>
+  <text x="522" y="736" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">VARCHAR(10)</text>
+  <line x1="41" y1="746" x2="539" y2="746" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="58" y="766" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#1D4ED8">FK</text>
+  <text x="92" y="766" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">cajero_id</text>
+  <text x="522" y="766" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">INT → usuario(id)</text>
+  <line x1="41" y1="776" x2="539" y2="776" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="92" y="796" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">fecha</text>
+  <text x="522" y="796" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">DATE</text>
+  <line x1="41" y1="806" x2="539" y2="806" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="92" y="826" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">abierta_en</text>
+  <text x="522" y="826" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">DATETIME2</text>
+  <line x1="41" y1="836" x2="539" y2="836" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="92" y="856" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">cerrada_en</text>
+  <text x="522" y="856" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">DATETIME2 NULL</text>
+  <line x1="41" y1="866" x2="539" y2="866" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="92" y="886" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">fondo_inicial</text>
+  <text x="522" y="886" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">DECIMAL(12,2)</text>
+  <line x1="41" y1="896" x2="539" y2="896" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="58" y="916" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#B45309">●</text>
+  <text x="92" y="916" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">total_vendido</text>
+  <text x="522" y="916" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">DECIMAL(12,2)</text>
+  <line x1="41" y1="926" x2="539" y2="926" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="92" y="946" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">estado</text>
+  <text x="522" y="946" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">VARCHAR(10)</text>
+</g>
+<g>
+  <rect x="600" y="640" width="500" height="316" rx="10" fill="#FFFFFF" stroke="#C9CEd6" stroke-width="1.5"/>
+  <path d="M600 650 a10 10 0 0 1 10 -10 h480 a10 10 0 0 1 10 10 v36 h-500 z" fill="#1E2A44"/>
+  <text x="620" y="670" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">venta</text>
+  <text x="618" y="706" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#C2410C">PK</text>
+  <text x="652" y="706" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">id</text>
+  <text x="1082" y="706" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">INT IDENTITY</text>
+  <line x1="601" y1="716" x2="1099" y2="716" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="618" y="736" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#1D4ED8">FK</text>
+  <text x="652" y="736" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">caja_id</text>
+  <text x="1082" y="736" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">INT → caja(id)</text>
+  <line x1="601" y1="746" x2="1099" y2="746" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="618" y="766" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#1D4ED8">FK</text>
+  <text x="652" y="766" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">entrada_id</text>
+  <text x="1082" y="766" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">INT NULL → entrada(id)</text>
+  <line x1="601" y1="776" x2="1099" y2="776" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="652" y="796" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">medio_pago</text>
+  <text x="1082" y="796" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">VARCHAR(20)</text>
+  <line x1="601" y1="806" x2="1099" y2="806" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="652" y="826" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">cuotas</text>
+  <text x="1082" y="826" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">INT NULL</text>
+  <line x1="601" y1="836" x2="1099" y2="836" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="652" y="856" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">total</text>
+  <text x="1082" y="856" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">DECIMAL(12,2)</text>
+  <line x1="601" y1="866" x2="1099" y2="866" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="652" y="886" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">estado</text>
+  <text x="1082" y="886" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">VARCHAR(10)</text>
+  <line x1="601" y1="896" x2="1099" y2="896" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="618" y="916" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#1D4ED8">FK</text>
+  <text x="652" y="916" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">anulada_por</text>
+  <text x="1082" y="916" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">INT NULL → usuario(id)</text>
+  <line x1="601" y1="926" x2="1099" y2="926" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="652" y="946" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">creada_en</text>
+  <text x="1082" y="946" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">DATETIME2</text>
+</g>
+<g>
+  <rect x="1160" y="640" width="500" height="256" rx="10" fill="#FFFFFF" stroke="#C9CEd6" stroke-width="1.5"/>
+  <path d="M1160 650 a10 10 0 0 1 10 -10 h480 a10 10 0 0 1 10 10 v36 h-500 z" fill="#1E2A44"/>
+  <text x="1180" y="670" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#FFFFFF">venta_item</text>
+  <text x="1178" y="706" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#C2410C">PK</text>
+  <text x="1212" y="706" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">id</text>
+  <text x="1642" y="706" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">INT IDENTITY</text>
+  <line x1="1161" y1="716" x2="1659" y2="716" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="1178" y="736" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#1D4ED8">FK</text>
+  <text x="1212" y="736" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">venta_id</text>
+  <text x="1642" y="736" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">INT → venta(id)</text>
+  <line x1="1161" y1="746" x2="1659" y2="746" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="1178" y="766" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#1D4ED8">FK</text>
+  <text x="1212" y="766" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">producto_id</text>
+  <text x="1642" y="766" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">INT → producto(id)</text>
+  <line x1="1161" y1="776" x2="1659" y2="776" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="1212" y="796" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">producto_nombre</text>
+  <text x="1642" y="796" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">NVARCHAR(100)</text>
+  <line x1="1161" y1="806" x2="1659" y2="806" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="1212" y="826" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">cantidad</text>
+  <text x="1642" y="826" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">INT</text>
+  <line x1="1161" y1="836" x2="1659" y2="836" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="1212" y="856" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">precio_unitario</text>
+  <text x="1642" y="856" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">DECIMAL(12,2)</text>
+  <line x1="1161" y1="866" x2="1659" y2="866" stroke="#C9CEd6" stroke-width="0.8"/>
+  <text x="1212" y="886" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" fill="#17202E">subtotal</text>
+  <text x="1642" y="886" text-anchor="end" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="11.5" fill="#5A6473">DECIMAL(12,2)</text>
+</g>
+<line x1="150" y1="456" x2="150" y2="640" stroke="#1E2A44" stroke-width="2"/>
+<text x="162" y="476" text-anchor="start" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#5A6473">1</text>
+<text x="162" y="628" text-anchor="start" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#5A6473">N</text>
+<line x1="710" y1="456" x2="710" y2="640" stroke="#1E2A44" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="722" y="476" text-anchor="start" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#5A6473">0..1</text>
+<text x="722" y="628" text-anchor="start" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#5A6473">N</text>
+<line x1="1270" y1="516" x2="1270" y2="640" stroke="#1E2A44" stroke-width="2"/>
+<text x="1282" y="536" text-anchor="start" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#5A6473">1</text>
+<text x="1282" y="628" text-anchor="start" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#5A6473">N</text>
+<line x1="540" y1="830" x2="600" y2="830" stroke="#1E2A44" stroke-width="2"/>
+<text x="548" y="818" text-anchor="start" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#5A6473">1</text>
+<text x="592" y="818" text-anchor="end" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#5A6473">N</text>
+<line x1="1100" y1="830" x2="1160" y2="830" stroke="#1E2A44" stroke-width="2"/>
+<text x="1108" y="818" text-anchor="start" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#5A6473">1</text>
+<text x="1152" y="818" text-anchor="end" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="700" fill="#5A6473">N</text>
+<text x="40" y="1020" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#17202E">Restricciones (CHECK + UNIQUE)</text>
+<rect x="40" y="1046" width="750" height="432" rx="10" fill="#FFFFFF" stroke="#C9CEd6" stroke-width="1.5"/>
+<text x="64" y="1084" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1E2A44">usuario</text>
+<text x="74" y="1115" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (barra IN ('general','vip','ambas'))</text>
+<text x="74" y="1138" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (rol IN ('admin','cajero'))</text>
+<text x="64" y="1170" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1E2A44">producto</text>
+<text x="74" y="1201" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (precio &gt;= 0)</text>
+<text x="74" y="1224" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (stock &gt;= 0)</text>
+<text x="74" y="1247" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (barra IN ('general','vip','ambas'))</text>
+<text x="74" y="1270" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• UNIQUE (nombre, sabor, tamanio, barra)</text>
+<text x="64" y="1302" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1E2A44">caja</text>
+<text x="74" y="1333" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (barra IN ('general','vip'))</text>
+<text x="74" y="1356" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (fondo_inicial &gt;= 0)</text>
+<text x="74" y="1379" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (total_vendido &gt;= 0)</text>
+<text x="74" y="1402" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (estado IN ('abierta','cerrada'))</text>
+<text x="74" y="1425" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (cerrada_en IS NULL OR cerrada_en &gt;= abierta_en)</text>
+<text x="74" y="1448" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• UNIQUE (barra, fecha)  — una caja por barra por noche</text>
+<rect x="830" y="1046" width="830" height="524" rx="10" fill="#FFFFFF" stroke="#C9CEd6" stroke-width="1.5"/>
+<text x="854" y="1084" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1E2A44">entrada</text>
+<text x="864" y="1115" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (tipo_acceso IN ('general','vip'))</text>
+<text x="864" y="1138" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (monto_consumible &gt;= 0)</text>
+<text x="864" y="1161" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (saldo_actual &gt;= 0)</text>
+<text x="864" y="1184" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (saldo_actual &lt;= monto_consumible)</text>
+<text x="864" y="1207" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (estado IN ('activa','consumida','caducada','anulada'))</text>
+<text x="854" y="1239" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1E2A44">venta</text>
+<text x="864" y="1270" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (medio_pago IN ('efectivo','debito','credito','qr','entrada'))</text>
+<text x="864" y="1293" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (total &gt;= 0)</text>
+<text x="864" y="1316" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (cuotas IS NULL OR cuotas &gt;= 1)</text>
+<text x="864" y="1339" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (estado IN ('pagada','anulada'))</text>
+<text x="864" y="1362" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• medio_pago='entrada'  ↔  entrada_id IS NOT NULL</text>
+<text x="864" y="1385" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• medio_pago='credito'  ↔  cuotas IS NOT NULL</text>
+<text x="864" y="1408" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• estado='anulada'  ↔  anulada_por IS NOT NULL</text>
+<text x="854" y="1440" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" fill="#1E2A44">venta_item</text>
+<text x="864" y="1471" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (cantidad &gt; 0)</text>
+<text x="864" y="1494" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (precio_unitario &gt;= 0)</text>
+<text x="864" y="1517" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• CHECK (subtotal = cantidad * precio_unitario)</text>
+<text x="864" y="1540" font-family="ui-monospace,'Cascadia Code',Consolas,'Courier New',monospace" font-size="12" fill="#17202E">• UNIQUE (venta_id, producto_id)</text>
+<rect x="40" y="1606" width="1620" height="46" rx="8" fill="#EDEAE3"/>
+<text x="60" y="1635" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" fill="#5A6473"><tspan font-weight="700" fill="#17202E">Relaciones:</tspan> usuario 1—N caja (cajero_id)  ·  caja 1—N venta (caja_id)  ·  venta 1—N venta_item (venta_id)  ·  producto 1—N venta_item (producto_id)  ·  entrada 0..1—N venta (entrada_id, opcional)  ·  usuario 0..1—N venta (anulada_por, opcional, no dibujada)</text>
+</svg>
