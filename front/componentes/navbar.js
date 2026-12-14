@@ -26,9 +26,16 @@ const PAGINAS = [
   },
 ];
 
+// Los nombres salen de la base, asi que se escapan antes de meterlos en el
+// HTML: si alguna vez un usuario se llamara <script>, no tiene que ejecutarse.
+const esc = (t) => String(t ?? "")
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
 // activa: el href de la pagina actual, por ejemplo "index.html".
 // derecha: HTML opcional para el sector derecho (el selector de caja, por ejemplo).
-export function navbar(activa, derecha = "") {
+// sesion: quien esta usando el sistema, para mostrarlo y poder salir.
+export function navbar(activa, derecha = "", sesion = null) {
   const links = PAGINAS.map((p) => {
     const esActiva = p.href === activa;
     return `
@@ -39,12 +46,22 @@ export function navbar(activa, derecha = "") {
       </a>`;
   }).join("");
 
+  // Quien entro y como salir. Sin sesion (no deberia pasar en estas tres
+  // paginas) simplemente no se pinta nada.
+  const usuario = sesion
+    ? `<span class="nav-user" title="Barra ${esc(sesion.barra)}">
+         <strong>${esc(sesion.nombre)}</strong>
+         <span class="tag">${esc(sesion.rol)}</span>
+       </span>
+       <button type="button" class="btn btn-ghost btn-sm" id="btnSalir">Salir</button>`
+    : "";
+
   return `
     <header class="nav">
       <div class="nav-left">
         <div class="brand">NOCTURNA<span class="brand-sub">POS</span></div>
         <nav class="nav-links" aria-label="Secciones">${links}</nav>
       </div>
-      <div class="nav-right">${derecha}</div>
+      <div class="nav-right">${derecha}${usuario}</div>
     </header>`;
 }

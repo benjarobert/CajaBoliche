@@ -379,3 +379,22 @@ button { cursor: pointer; }
 #panel-resumen td { padding: 14px; border-top: 1px solid var(--border); font-size: 15px; }
 #panel-resumen th:not(:first-child), #panel-resumen td:not(:first-child) { text-align: right; }
 #panel-resumen td.vacio { text-align: center; padding: 28px 14px; }
+/* ---------------- LOGIN ---------------- */
+/* Una sola tarjeta centrada en la pantalla. 100dvh y no 100vh porque en el
+   celular la barra del navegador aparece y desaparece, y vh no se entera. */
+.login { display: grid; place-items: center; min-height: 100dvh; padding: 24px; }
+.login-card { width: 100%; max-width: 420px; }
+.login-head {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 32px 28px 0; text-align: center;
+}
+/* En la barra de navegacion el brand mide 72px de alto para ocupar toda la
+   franja. Aca adentro de la tarjeta ese alto sobra. */
+.login-head .brand { min-height: 0; }
+.login-title { margin: 8px 0 0; font-size: 22px; font-weight: 900; }
+.login-body { display: flex; flex-direction: column; gap: 18px; padding: 24px 28px 32px; }
+.login-btn { width: 100%; margin-top: 4px; }
+
+/* Quien esta usando el sistema, a la derecha de la barra de navegacion */
+.nav-user { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; }
+.nav-user strong { font-weight: 700; }

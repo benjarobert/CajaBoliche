@@ -100,8 +100,9 @@ GO
 -- 1.1 usuario
 CREATE TABLE usuario (
     id         INT             IDENTITY(1,1) PRIMARY KEY,
-    nombre     NVARCHAR(100)   NOT NULL,
-    pin_hash   VARCHAR(255)    NOT NULL,
+    nombre     NVARCHAR(100)   NOT NULL,              -- como se lo muestra en pantalla
+    usuario    VARCHAR(50)     NOT NULL,              -- con esto entra al sistema
+    pin_hash   VARCHAR(255)    NOT NULL,              -- scrypt$<sal>$<hash>, nunca la contrasena
     barra      VARCHAR(10)     NOT NULL,
     rol        VARCHAR(20)     NOT NULL,
     activo     BIT             NOT NULL DEFAULT 1,
@@ -241,10 +242,18 @@ GO
 -- incluye una caja abierta para hoy, asi se puede cobrar enseguida.
 -- =====================================================================
 
-INSERT INTO usuario (nombre, pin_hash, barra, rol) VALUES
-    (N'Admin',   'hash_admin_demo', 'ambas',   'admin'),
-    (N'Juan',    'hash_1234',       'general', 'cajero'),
-    (N'Micaela', 'hash_5678',       'vip',     'cajero');
+-- Las contrasenas NO se guardan. Lo que se guarda es el resultado de pasarlas
+-- por scrypt, que no se puede dar vuelta (ver back/services/password.js).
+-- Para generar un hash nuevo:  node -e "console.log(require('./back/services/password').hashear('loquesea'))"
+--
+--   usuario     contrasena   rol      barra
+--   boliche     1234         admin    ambas
+--   cajero      1234         cajero   general
+--   cajerovip   5678         cajero   vip
+INSERT INTO usuario (nombre, usuario, pin_hash, barra, rol) VALUES
+    (N'Admin',   'boliche', 'scrypt$def5a2d21b310de4dd98867290b5f617$3afcd8f5d10141dbd0f990f976ffbfdf80665aa45e6fa9359bfb4db0044474bd', 'ambas',   'admin'),
+    (N'Juan',    'cajero',  'scrypt$b1e085b5d8ab5a90f79fed1bf55118d4$e32b67c41a3ca4529f129ed6d27bee27a56d070d0565ea66ea88dc763381f5b8', 'general', 'cajero'),
+    (N'Micaela', 'cajerovip', 'scrypt$8cbcd4e27c17468891d698e531242247$e496c420402c448b14901da8772bc5fbbf0b5052415023f86ec1fbf851611eba', 'vip',     'cajero');
 
 INSERT INTO producto (nombre, sabor, tamanio, categoria, precio, stock, barra) VALUES
     (N'Fernet con Coca',   '', '400 ml', N'tragos',       4500, 200, 'general'),

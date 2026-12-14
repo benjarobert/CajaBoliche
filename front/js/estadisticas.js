@@ -1,11 +1,15 @@
 // front/js/estadisticas.js
 import { listarCajas, abrirCaja, cerrarCaja, resumenRecaudacion } from "./api.js";
+import { exigirSesion } from "./sesion.js";
 import { badgeEstado } from "../componentes/badgeEstado.js";
 import { navbar } from "../componentes/navbar.js";
 
 // La barra de navegacion es la misma en las tres paginas. El parametro le
 // dice al componente cual de los tres links marcar como pagina actual.
-document.querySelector("#nav").innerHTML = navbar("estadisticas.html");
+// Antes que nada: sin sesion esta pantalla no se abre.
+const sesion = exigirSesion();
+
+document.querySelector("#nav").innerHTML = navbar("estadisticas.html", "", sesion);
 
 const $ = (id) => document.getElementById(id);
 

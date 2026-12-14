@@ -2,7 +2,10 @@ const mapaCodigos = {
   50001: 400, 50002: 400, 50003: 400, 50004: 400, 50005: 400,
   50006: 403, 50007: 409, 50008: 404, 50009: 409,
   50010: 400, 50011: 404, 50012: 403, 50013: 404,
-  50014: 400, 50016: 404
+  50014: 400, 50016: 404,
+  // 50020 no viene de un THROW de la base: lo lanza authService cuando el
+  // usuario o la contrasena no coinciden. 401 = "no te identificaste bien".
+  50020: 401
 };
 
 function errorHandler(err, req, res, next) {
