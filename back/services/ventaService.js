@@ -3,6 +3,7 @@
 // Es el unico archivo de este flujo que habla SQL: ni el controller ni el
 // front saben que del otro lado hay un SQL Server.
 const { sql, getPool } = require("../config/db");
+const authService = require("./authService");
 
 // Catalogo de lo que se puede vender esta noche.
 // Devuelve solo los productos activos, ordenados para mostrarlos agrupados
@@ -60,15 +61,20 @@ async function registrarVenta({ cajaId, medioPago, cuotas, codigoEntrada, items 
 // devuelve el stock, le devuelve el saldo a la entrada si se pago con una,
 // y le resta el total a la caja. Por eso aca no hay ninguna cuenta.
 async function anularVenta({ ventaId, usuarioId, pin }) {
+  const pinGuardado = await authService.verificarContrasena(usuarioId, pin);
+
   const pool = await getPool();
   const peticion = pool.request();
 
   peticion.input("venta_id", sql.Int, ventaId);
   peticion.input("anulada_por", sql.Int, usuarioId);
-  // En la tabla usuario el PIN vive en la columna pin_hash. Este proyecto no
-  // tiene hasheo: el seed guarda el texto tal cual, asi que lo mandamos como
-  // viene. En un sistema real aca iria la comparacion contra un hash.
-  peticion.input("pin_hash", sql.VarChar(255), pin);
+  // El procedimiento compara pin_hash = @pin_hash adentro de SQL, pero en la
+  // tabla ya no hay un PIN en texto plano sino un hash con sal: nada de lo
+  // que tipee el admin puede coincidir tal cual. Por eso la contrasena se
+  // verifica aca (scrypt corre en Node) y al procedimiento se le pasa el
+  // hash guardado. Si la contrasena esta mal, esta linea tira 50020 -> 401 y
+  // la venta ni se toca.
+  peticion.input("pin_hash", sql.VarChar(255), pinGuardado);
 
   await peticion.execute("usp_anular_venta");
   return { ventaId };

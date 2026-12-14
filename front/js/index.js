@@ -6,8 +6,13 @@
 // con map / filter / reduce cada vez que hace falta.
 
 import { listarProductos, listarCajas, registrarVenta } from "./api.js";
+import { exigirSesion } from "./sesion.js";
 import { navbar } from "../componentes/navbar.js";
 import { productoCard } from "../componentes/productoCard.js";
+
+// Antes que nada: sin sesion esta pantalla no se abre. exigirSesion manda al
+// login y corta, asi que de aca para abajo sesion siempre tiene datos.
+const sesion = exigirSesion();
 
 const pesos = new Intl.NumberFormat("es-AR", {
   style: "currency",
@@ -104,7 +109,7 @@ function pintarNav() {
        <select class="barra-chip" id="selectorCaja" aria-label="Caja en la que se cobra">${opciones}</select>`
     : `<span class="badge badge-warn">No hay cajas abiertas</span>`;
 
-  document.querySelector("#nav").innerHTML = navbar("index.html", derecha);
+  document.querySelector("#nav").innerHTML = navbar("index.html", derecha, sesion);
 }
 
 function pintarCategorias() {

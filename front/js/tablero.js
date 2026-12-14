@@ -8,12 +8,16 @@
 // base.
 
 import { buscarVentas, cambiarEstadoEntrada, anularVenta } from "./api.js";
+import { exigirSesion } from "./sesion.js";
 import { navbar } from "../componentes/navbar.js";
 import { filaVenta } from "../componentes/filaVenta.js";
 
 const $ = (id) => document.getElementById(id);
 
-document.querySelector("#nav").innerHTML = navbar("tablero.html");
+// Antes que nada: sin sesion esta pantalla no se abre.
+const sesion = exigirSesion();
+
+document.querySelector("#nav").innerHTML = navbar("tablero.html", "", sesion);
 
 const form = $("filtros");
 const tbody = $("resultados");
@@ -131,16 +135,24 @@ tbody.addEventListener("click", async (e) => {
 
 
 // ------------------------------------------------------------ ANULAR VENTA
-// TEMPORAL: todavia no hay login. Anulamos siempre como el admin del seed y
-// le pedimos el PIN en el momento. Cuando haya sesion, el id sale de ahi y el
-// PIN se pide una sola vez al entrar, no en cada anulacion.
-const ADMIN_ID = 1;
+// Quien anula sale de la sesion: la venta queda firmada por una persona de
+// verdad en venta.anulada_por, no por un id fijo.
+// La contrasena se vuelve a pedir en cada anulacion a proposito: anular
+// devuelve stock y plata, y no se puede deshacer. Que alcance con haber
+// dejado la caja abierta seria demasiado barato.
 
 tbody.addEventListener("click", async (e) => {
   const boton = e.target.closest('[data-accion="anular-venta"]');
   if (!boton) return;
 
   const { ventaId } = boton.dataset;
+
+  // El procedimiento ademas lo valida del lado de la base (THROW 50012),
+  // pero avisar aca evita hacerle tipear una contrasena para nada.
+  if (sesion.rol !== "admin") {
+    mostrarError("Solo un administrador puede anular una venta. Pedile que entre con su usuario.");
+    return;
+  }
 
   // Anular dispara el trigger trg_venta_anular: devuelve el stock, le
   // devuelve el saldo a la entrada si se pago con una, y le resta el total a
@@ -149,19 +161,19 @@ tbody.addEventListener("click", async (e) => {
     return;
   }
 
-  const pin = prompt("PIN de administrador para anular la venta #" + ventaId);
+  const pin = prompt(`Contraseña de ${sesion.usuario} para anular la venta #${ventaId}`);
   if (!pin) return; // cancelo el prompt o lo dejo vacio
 
   boton.disabled = true;
   limpiarMensajes();
 
   try {
-    await anularVenta(ventaId, { usuarioId: ADMIN_ID, pin });
+    await anularVenta(ventaId, { usuarioId: sesion.id, pin });
     mostrarOk(`La venta #${ventaId} quedó anulada y el stock volvió a su lugar.`);
     await buscar(); // vuelve a pedir las ventas para ver el estado nuevo
   } catch (err) {
-    // Si el PIN no coincide, el mensaje es el del THROW 50012 del
-    // procedimiento: "No autorizado para anular".
+    // Si la contrasena no coincide, el mensaje es el de authService
+    // ("Usuario o contraseña incorrectos") y la venta no se toco.
     boton.disabled = false;
     mostrarError(err.message);
   }

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar — Nocturna POS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <!-- Esta pagina no lleva la barra de navegacion: todavia no se sabe quien
+       es el que esta del otro lado, asi que no hay a donde navegar. -->
+  <main class="login">
+
+    <form class="card login-card" id="formLogin" novalidate>
+
+      <div class="login-head">
+        <div class="brand">NOCTURNA<span class="brand-sub">POS</span></div>
+        <h1 class="login-title">Bienvenidos a Nocturna POS</h1>
+        <p class="hint">Identificate para abrir la caja y empezar a cobrar.</p>
+      </div>
+
+      <div class="login-body">
+
+        <label class="field">
+          <span class="label">Usuario</span>
+          <input class="input" type="text" id="usuario" name="usuario"
+                 placeholder="Ej: cajero"
+                 autocomplete="username" autocapitalize="none"
+                 spellcheck="false" autofocus required>
+        </label>
+
+        <label class="field">
+          <span class="label">Contraseña</span>
+          <!-- inputmode="numeric" hace que en una pantalla tactil salga el
+               teclado de numeros, que es lo que se tipea atras de la barra -->
+          <input class="input" type="password" id="contrasena" name="contrasena"
+                 placeholder="••••"
+                 autocomplete="current-password" inputmode="numeric" required>
+        </label>
+
+        <!-- El error va pegado al boton, que es donde mira el ojo despues de
+             apretar Entrar. Si estuviera arriba de todo pasaria inadvertido. -->
+        <div class="alert alert-danger" id="errorLogin" role="alert" hidden></div>
+
+        <button type="submit" class="btn btn-primary btn-lg login-btn" id="btnEntrar">
+          Entrar
+        </button>
+
+      </div>
+    </form>
+
+  </main>
+
+  <script type="module" src="./js/login.js"></script>
+</body>
+</html>

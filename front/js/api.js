@@ -26,14 +26,22 @@ async function pedir(ruta, opciones = {}) {
   return cuerpo;
 }
 
+// --- Login (comun a todo el sistema) ---
+// Espera { usuario, contrasena } y devuelve { id, nombre, usuario, barra, rol }.
+// La contrasena viaja una sola vez y no vuelve nunca: del otro lado se
+// compara contra un hash y lo que regresa son los datos de la sesion.
+export const login = (datos) =>
+  pedir("/login", { method: "POST", body: JSON.stringify(datos) });
+
 // --- Cobro (Benjamin) ---
 export const listarProductos = () => pedir("/productos");
 
 export const registrarVenta = (datos) =>
   pedir("/ventas", { method: "POST", body: JSON.stringify(datos) });
 
-// El procedimiento usp_anular_venta exige el id de un admin y su PIN. Como
-// todavia no hay login, el tablero los junta en el momento y los manda aca.
+// El procedimiento usp_anular_venta exige el id de un admin y su contrasena.
+// El id sale de la sesion; la contrasena se pide en el momento, para que
+// anular una venta no sea algo que pase por dejar la caja sin vigilancia.
 export const anularVenta = (id, datos) =>
   pedir(`/ventas/${id}/anular`, { method: "POST", body: JSON.stringify(datos) });
 
