@@ -18,8 +18,9 @@ app.get("/api/salud", (req, res) => {
   res.json({ ok: true, mensaje: "API andando" });
 });
 
-// Login (comun a todo el sistema)
+// Login y barras (comunes a todo el sistema)
 app.use("/api", require("./routes/authRoutes"));
+app.use("/api", require("./routes/barraRoutes"));
 
 // Rutas de cada integrante
 app.use("/api", require("./routes/estadisticaRoutes"));

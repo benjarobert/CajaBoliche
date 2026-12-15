@@ -19,10 +19,10 @@ async function listarCajas(req, res) {
 }
 
 // POST /api/cajas/abrir
-// Espera { "cajeroId": 2, "barra": "general", "fondoInicial": 20000 }
+// Espera { "cajeroId": 2, "barraId": 1, "fondoInicial": 20000 }
 async function abrirCaja(req, res) {
-  const { cajeroId, barra, fondoInicial } = req.body;
-  const caja = await estadisticaService.abrirCaja({ cajeroId, barra, fondoInicial });
+  const { cajeroId, barraId, fondoInicial } = req.body;
+  const caja = await estadisticaService.abrirCaja({ cajeroId, barraId, fondoInicial });
   res.status(201).json(caja);
 }
 

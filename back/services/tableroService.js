@@ -17,7 +17,7 @@ async function buscarVentas(filtros = {}) {
   // El "|| null" convierte el texto vacio ("") en NULL.
   peticion.input("fecha_desde", sql.Date, filtros.fechaDesde || null);
   peticion.input("fecha_hasta", sql.Date, filtros.fechaHasta || null);
-  peticion.input("barra", sql.VarChar(10), filtros.barra || null);
+  peticion.input("barra_id", sql.Int, filtros.barraId || null);
   peticion.input("medio_pago", sql.VarChar(20), filtros.medioPago || null);
   peticion.input("estado", sql.VarChar(10), filtros.estado || null);
   peticion.input("texto", sql.NVarChar(100), filtros.texto || null);

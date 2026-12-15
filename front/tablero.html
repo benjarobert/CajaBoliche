@@ -38,10 +38,10 @@
       </div>
       <div class="field">
         <label class="label" for="barra">Barra</label>
-        <select class="input" id="barra" name="barra">
+        <!-- Solo queda la opcion "Todas"; el resto lo carga tablero.js desde
+             GET /api/barras. El name es el que viaja en la URL del filtro. -->
+        <select class="input" id="barra" name="barraId">
           <option value="">Todas</option>
-          <option value="general">General</option>
-          <option value="vip">VIP</option>
         </select>
       </div>
       <div class="field">

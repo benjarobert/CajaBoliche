@@ -38,8 +38,6 @@ const NOMBRE_MEDIO = {
   entrada: "Entrada",
 };
 
-const NOMBRE_BARRA = { general: "General", vip: "VIP" };
-
 const BADGE_VENTA = {
   pagada: { clase: "badge-ok", texto: "Pagada" },
   anulada: { clase: "badge-danger", texto: "Anulada" },
@@ -116,7 +114,10 @@ function celdaAcciones(venta) {
 export function filaVenta(venta) {
   const momento = new Date(venta.creada_en);
   const anulada = venta.estado === "anulada";
-  const barra = NOMBRE_BARRA[venta.barra] || venta.barra;
+  // venta.barra ya viene con el nombre que le puso el local, porque la vista
+  // v_ventas_detalle hace el JOIN contra la tabla barra. Antes aca habia una
+  // tabla que traducia 'general' a 'General'.
+  const barra = venta.barra;
 
   return `
     <div class="t-row" role="row" data-venta-id="${venta.venta_id}">
@@ -125,7 +126,7 @@ export function filaVenta(venta) {
       <div class="t-cell" role="cell">${formatoHora.format(momento)}</div>
       <div class="t-cell t-stack" role="cell">
         <span>${esc(venta.cajero)}</span>
-        <span class="cell-sub">Barra ${esc(barra)}</span>
+        <span class="cell-sub">${esc(barra)}</span>
       </div>
       <div class="t-cell t-stack" role="cell">${celdaPago(venta)}</div>
       <div class="t-cell" role="cell">${venta.cuotas ? venta.cuotas : "—"}</div>

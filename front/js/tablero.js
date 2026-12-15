@@ -7,12 +7,18 @@
 // que hay en el formulario, asi la pantalla siempre muestra lo que dice la
 // base.
 
-import { buscarVentas, cambiarEstadoEntrada, anularVenta } from "./api.js";
+import { buscarVentas, cambiarEstadoEntrada, anularVenta, listarBarras } from "./api.js";
 import { exigirSesion } from "./sesion.js";
 import { navbar } from "../componentes/navbar.js";
 import { filaVenta } from "../componentes/filaVenta.js";
 
 const $ = (id) => document.getElementById(id);
+
+// Los nombres de las barras los escribe el local, asi que se escapan antes
+// de meterlos en el HTML.
+const esc = (t) => String(t ?? "")
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // Antes que nada: sin sesion esta pantalla no se abre.
 const sesion = exigirSesion();
@@ -178,6 +184,18 @@ tbody.addEventListener("click", async (e) => {
     mostrarError(err.message);
   }
 });
+
+// El filtro de barras sale de la base, no del HTML: se le agregan las barras
+// del local despues de la opcion "Todas", que ya viene en el tablero.html.
+async function cargarBarras() {
+  const barras = await listarBarras();
+  $("barra").insertAdjacentHTML(
+    "beforeend",
+    barras.map((b) => `<option value="${b.id}">${esc(b.nombre)}</option>`).join("")
+  );
+}
+
+cargarBarras().catch((err) => mostrarError(err.message));
 
 // Al abrir la pagina se muestran todas las ventas, de la mas nueva a la mas vieja.
 buscar();

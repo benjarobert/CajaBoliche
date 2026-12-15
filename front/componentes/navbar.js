@@ -32,11 +32,24 @@ const esc = (t) => String(t ?? "")
   .replace(/&/g, "&amp;").replace(/</g, "&lt;")
   .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+// Barras es solo para el admin: el cajero ni siquiera ve el link.
+const PAGINA_BARRAS = {
+  href: "barras.html",
+  texto: "Barras",
+  icono:
+    '<rect x="3" y="4" width="18" height="6" rx="2"></rect>' +
+    '<rect x="3" y="14" width="18" height="6" rx="2"></rect>',
+};
+
 // activa: el href de la pagina actual, por ejemplo "index.html".
 // derecha: HTML opcional para el sector derecho (el selector de caja, por ejemplo).
 // sesion: quien esta usando el sistema, para mostrarlo y poder salir.
 export function navbar(activa, derecha = "", sesion = null) {
-  const links = PAGINAS.map((p) => {
+  const paginas = sesion && sesion.rol === "admin"
+    ? [...PAGINAS, PAGINA_BARRAS]
+    : PAGINAS;
+
+  const links = paginas.map((p) => {
     const esActiva = p.href === activa;
     return `
       <a class="nav-link${esActiva ? " is-active" : ""}"
@@ -49,7 +62,7 @@ export function navbar(activa, derecha = "", sesion = null) {
   // Quien entro y como salir. Sin sesion (no deberia pasar en estas tres
   // paginas) simplemente no se pinta nada.
   const usuario = sesion
-    ? `<span class="nav-user" title="Barra ${esc(sesion.barra)}">
+    ? `<span class="nav-user" title="${esc(sesion.barra)}">
          <strong>${esc(sesion.nombre)}</strong>
          <span class="tag">${esc(sesion.rol)}</span>
        </span>

@@ -5,7 +5,13 @@ const mapaCodigos = {
   50014: 400, 50016: 404,
   // 50020 no viene de un THROW de la base: lo lanza authService cuando el
   // usuario o la contrasena no coinciden. 401 = "no te identificaste bien".
-  50020: 401
+  50020: 401,
+  // 50021 lo tiran los procedimientos de barras cuando la barra no existe
+  // o esta cortada. 50022: ya hay una barra con ese nombre. 50023: el dato
+  // que llego no sirve (nombre vacio, tipo que no es general ni vip).
+  50021: 404,
+  50022: 409,
+  50023: 400
 };
 
 function errorHandler(err, req, res, next) {
