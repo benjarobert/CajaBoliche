@@ -70,7 +70,23 @@ BEGIN
 END
 GO
 
--- 5) Como quedo
+-- 5) Que no se repita el nombre de usuario. Esto lo hace cumplir la base,
+--    no el codigo: el alta de un usuario repetido se rechaza en el momento
+--    en que se hace, no tres meses despues cuando los numeros no cierran.
+IF NOT EXISTS (
+    SELECT 1 FROM sys.key_constraints
+     WHERE parent_object_id = OBJECT_ID('usuario')
+       AND name = 'uq_usuario_login'
+)
+BEGIN
+    ALTER TABLE usuario ADD CONSTRAINT uq_usuario_login UNIQUE (usuario);
+    PRINT 'Restriccion uq_usuario_login agregada';
+END
+ELSE
+    PRINT 'La restriccion uq_usuario_login ya existia';
+GO
+
+-- 6) Como quedo
 SELECT id, nombre, usuario, barra, rol, activo,
        LEFT(pin_hash, 7) AS algoritmo
   FROM usuario

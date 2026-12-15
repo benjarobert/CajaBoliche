@@ -23,11 +23,13 @@ async function resumenRecaudacion(cajaId) {
 // -> usp_abrir_caja
 // El id de la caja nueva lo genera la base con IDENTITY y vuelve por un
 // parametro OUTPUT, no por un SELECT.
-async function abrirCaja({ cajeroId, barra, fondoInicial }) {
+async function abrirCaja({ cajeroId, barraId, fondoInicial }) {
   const pool = await getPool();
   const peticion = pool.request();
   peticion.input("cajero_id", sql.Int, cajeroId);
-  peticion.input("barra", sql.VarChar(10), barra);
+  // Antes viajaba la palabra 'general' o 'vip'. Ahora viaja el id de una
+  // fila de la tabla barra, asi el local puede tener las que quiera.
+  peticion.input("barra_id", sql.Int, Number(barraId));
   peticion.input("fondo_inicial", sql.Decimal(12, 2), fondoInicial);
   peticion.output("caja_id", sql.Int);
 

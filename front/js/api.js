@@ -33,6 +33,30 @@ async function pedir(ruta, opciones = {}) {
 export const login = (datos) =>
   pedir("/login", { method: "POST", body: JSON.stringify(datos) });
 
+// --- Barras (comun a todo el sistema) ---
+// Devuelve [{ id, nombre, tipo, activa }]. Las pantallas arman sus selectores
+// con esto: ya no hay <option> de barras escritos a mano en el HTML.
+export const listarBarras = () => pedir("/barras");
+
+// Para la pantalla de barras: trae tambien las cortadas y, aparte, quien
+// esta anotado en cada una -> { barras, usuarios }.
+export const listarBarrasTodas = () => pedir("/barras?todas=1");
+
+export const crearBarra = (datos) =>
+  pedir("/barras", { method: "POST", body: JSON.stringify(datos) });
+
+export const editarBarra = (id, datos) =>
+  pedir(`/barras/${id}`, { method: "PUT", body: JSON.stringify(datos) });
+
+// activa = false corta la barra. No cierra la caja que tenga abierta.
+export const cambiarEstadoBarra = (id, activa) =>
+  pedir(`/barras/${id}/estado`, { method: "PUT", body: JSON.stringify({ activa }) });
+
+// Manda la lista COMPLETA de quienes pueden trabajar ahi. Lista vacia =
+// barra libre, cualquiera puede abrirle caja.
+export const asignarCajeros = (id, usuarios) =>
+  pedir(`/barras/${id}/cajeros`, { method: "PUT", body: JSON.stringify({ usuarios }) });
+
 // --- Cobro (Benjamin) ---
 export const listarProductos = () => pedir("/productos");
 

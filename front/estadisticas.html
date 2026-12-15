@@ -31,10 +31,9 @@
       <form id="form-abrir">
         <div class="field">
           <label class="label" for="barra">Barra</label>
-          <select id="barra" class="input" required>
-            <option value="general">General</option>
-            <option value="vip">VIP</option>
-          </select>
+          <!-- Las opciones las carga estadisticas.js desde GET /api/barras:
+               cada local tiene las barras que tenga. -->
+          <select id="barra" class="input" required></select>
         </div>
         <div class="field">
           <label class="label" for="fondo-inicial">Fondo inicial</label>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barras — Nocturna POS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <!-- La barra de navegacion la pinta el componente navbar.js -->
+  <div id="nav"></div>
+
+  <main class="page">
+
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">Barras</h1>
+        <p class="page-sub">Qué barras tiene el local y quién puede trabajar en cada una.</p>
+      </div>
+    </div>
+
+    <div class="alert alert-danger" id="mensajeError" role="alert" hidden></div>
+    <div class="alert alert-ok" id="mensajeOk" role="status" hidden></div>
+
+    <!-- Alta. Queda arriba y siempre a la vista: a las cuatro de la manana
+         abrir una barra nueva tiene que ser una sola pantalla. -->
+    <section class="card barra-alta">
+      <h2 class="sec-title">Abrir una barra nueva</h2>
+      <form id="form-nueva" class="alta-fila">
+        <div class="field">
+          <label class="label" for="nuevo-nombre">Nombre</label>
+          <input class="input" type="text" id="nuevo-nombre" name="nombre"
+                 placeholder="Ej: Barra de arriba" maxlength="50"
+                 autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label class="label" for="nuevo-tipo">Tipo</label>
+          <select class="input" id="nuevo-tipo" name="tipo">
+            <option value="general">General</option>
+            <option value="vip">VIP</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" id="btn-crear">Crear barra</button>
+      </form>
+      <p class="hint">
+        El <strong>tipo</strong> no es el nombre: dice qué entradas sirven acá.
+        Una entrada VIP se puede consumir en cualquier barra de tipo VIP.
+      </p>
+    </section>
+
+    <div id="lista-barras"></div>
+
+  </main>
+
+  <script type="module" src="./js/barras.js"></script>
+</body>
+</html>

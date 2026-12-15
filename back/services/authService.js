@@ -26,29 +26,46 @@ async function login(usuario, contrasena) {
   peticion.input("usuario", sql.VarChar(50), usuario);
 
   const resultado = await peticion.query(
-    `SELECT id, nombre, usuario, pin_hash, barra, rol
-       FROM usuario
-      WHERE usuario = @usuario AND activo = 1
-      ORDER BY id`
+    `SELECT u.id, u.nombre, u.usuario, u.pin_hash, u.rol
+       FROM usuario u
+      WHERE u.usuario = @usuario AND u.activo = 1`
   );
 
-  // Hoy los tres nombres de usuario son distintos, pero la columna no tiene
-  // UNIQUE: la consulta puede traer mas de una fila. En vez de agarrar la
-  // primera, se prueba la contrasena contra todas y gana la que verifica.
-  // Asi, si manana se repite un nombre de usuario, el login no se rompe.
-  const fila = resultado.recordset.find((u) => verificar(contrasena, u.pin_hash));
+  // Como mucho una fila: usuario lleva UNIQUE en la tabla, asi que es la
+  // base la que garantiza que no haya dos personas con el mismo login.
+  const fila = resultado.recordset[0];
 
   // El mensaje es el mismo si el usuario no existe o si la contrasena esta
   // mal, a proposito: si fueran distintos, probando nombres se podria
   // averiguar quien tiene cuenta.
-  if (!fila) throw noAutorizado("Usuario o contraseña incorrectos");
+  if (!fila || !verificar(contrasena, fila.pin_hash)) {
+    throw noAutorizado("Usuario o contraseña incorrectos");
+  }
+
+  // En que barras esta anotado. Esto no es la lista de las que puede abrir:
+  // una barra sin nadie anotado la abre cualquiera, asi que ademas de estas
+  // puede abrir todas las que esten libres (ver usp_abrir_caja).
+  const barras = await pool
+    .request()
+    .input("id", sql.Int, fila.id)
+    .query(
+      `SELECT b.id, b.nombre
+         FROM usuario_barra ub
+         JOIN barra b ON b.id = ub.barra_id
+        WHERE ub.usuario_id = @id
+        ORDER BY b.nombre`
+    );
 
   return {
     id: fila.id,
     nombre: fila.nombre,
     usuario: fila.usuario,
-    barra: fila.barra,
     rol: fila.rol,
+    barras: barras.recordset,
+    // Texto listo para mostrar en la barra de navegacion.
+    barra: barras.recordset.length
+      ? `anotado en ${barras.recordset.map((b) => b.nombre).join(", ")}`
+      : "sin barra fija",
   };
 }
 

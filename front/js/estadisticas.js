@@ -1,5 +1,5 @@
 // front/js/estadisticas.js
-import { listarCajas, abrirCaja, cerrarCaja, resumenRecaudacion } from "./api.js";
+import { listarCajas, abrirCaja, cerrarCaja, resumenRecaudacion, listarBarras } from "./api.js";
 import { exigirSesion } from "./sesion.js";
 import { badgeEstado } from "../componentes/badgeEstado.js";
 import { navbar } from "../componentes/navbar.js";
@@ -45,7 +45,7 @@ async function cargarCajas() {
     : abiertas.map((c) => `
         <article class="caja-item">
           <div>
-            <strong>Barra ${esc(c.barra)}</strong> ${badgeEstado(c.estado)}
+            <strong>${esc(c.barra)}</strong> ${badgeEstado(c.estado)}
             <p>Cajero: ${esc(c.cajero)} · Fondo inicial: ${dinero(c.fondo_inicial)}
                · Vendido: ${dinero(c.total_vendido)}</p>
           </div>
@@ -72,15 +72,26 @@ async function refrescar() {
 
 refrescar().catch((err) => mostrarMensaje(err.message, true));
 
-// TEMPORAL: sin login todavía, asignamos el cajero del seed según la barra
-const CAJEROS_POR_BARRA = { general: 2, vip: 3 };
+// El selector de barras sale de la base, no del HTML. Un local con tres
+// barras generales ve tres opciones sin que nadie toque una linea de codigo.
+async function cargarBarras() {
+  const barras = await listarBarras();
+  $("barra").innerHTML = barras.length
+    ? barras.map((b) => `<option value="${b.id}">${esc(b.nombre)}</option>`).join("")
+    : `<option value="">No hay barras cargadas</option>`;
+}
+
+cargarBarras().catch((err) => mostrarMensaje(err.message, true));
 
 $("form-abrir").addEventListener("submit", async (e) => {
   e.preventDefault(); // evita que el navegador recargue la página
-  const barra = $("barra").value;
+  const barraId = Number($("barra").value);
   const fondoInicial = Number($("fondo-inicial").value);
   try {
-    await abrirCaja({ cajeroId: CAJEROS_POR_BARRA[barra], barra, fondoInicial });
+    // La caja queda a nombre de quien la abre, que es quien la va a atender.
+    // Antes habia una tabla fija que decia "la general la atiende el 2": sin
+    // login no habia forma de saber quien estaba del otro lado.
+    await abrirCaja({ cajeroId: sesion.id, barraId, fondoInicial });
     mostrarMensaje("Caja abierta correctamente");
     e.target.reset();
     await refrescar();

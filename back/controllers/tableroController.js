@@ -8,7 +8,6 @@ const tableroService = require("../services/tableroService");
 // Valores que acepta cada filtro. Son los mismos que los CHECK de la tabla
 // venta y caja. Validarlos aca devuelve un 400 claro en vez de una lista
 // vacia que parece "no hay ventas".
-const BARRAS = ["general", "vip"];
 const MEDIOS_PAGO = ["efectivo", "debito", "credito", "qr", "entrada"];
 const ESTADOS_VENTA = ["pagada", "anulada"];
 const LARGO_MAXIMO_TEXTO = 100; // lo que admite el parametro @texto
@@ -38,14 +37,14 @@ function esFechaValida(texto) {
 
 // GET /api/ventas
 // Todos los filtros son opcionales y van en la URL:
-//   /api/ventas?fechaDesde=2026-11-01&fechaHasta=2026-11-08&barra=vip
+//   /api/ventas?fechaDesde=2026-11-01&fechaHasta=2026-11-08&barraId=2
 //              &medioPago=credito&estado=pagada&texto=fernet
 // Responde 200 con la lista de ventas (vacia si nada coincide).
 async function getVentas(req, res) {
   const filtros = {
     fechaDesde: limpiar(req.query.fechaDesde),
     fechaHasta: limpiar(req.query.fechaHasta),
-    barra: limpiar(req.query.barra),
+    barraId: limpiar(req.query.barraId),
     medioPago: limpiar(req.query.medioPago),
     estado: limpiar(req.query.estado),
     texto: limpiar(req.query.texto),
@@ -62,8 +61,11 @@ async function getVentas(req, res) {
   if (filtros.fechaDesde && filtros.fechaHasta && filtros.fechaDesde > filtros.fechaHasta) {
     return errorDeEntrada(res, "La fecha desde no puede ser posterior a la fecha hasta");
   }
-  if (filtros.barra && !BARRAS.includes(filtros.barra)) {
-    return errorDeEntrada(res, "La barra tiene que ser general o vip");
+  // Ya no hay una lista fija de barras contra la cual comparar: las barras
+  // las carga cada local. Lo unico que se valida aca es la forma del dato;
+  // que esa barra exista lo resuelve el JOIN del procedimiento.
+  if (filtros.barraId && !/^[1-9][0-9]*$/.test(filtros.barraId)) {
+    return errorDeEntrada(res, "La barra no es valida");
   }
   if (filtros.medioPago && !MEDIOS_PAGO.includes(filtros.medioPago)) {
     return errorDeEntrada(res, "El medio de pago no es valido");

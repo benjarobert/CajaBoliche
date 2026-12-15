@@ -398,3 +398,38 @@ button { cursor: pointer; }
 /* Quien esta usando el sistema, a la derecha de la barra de navegacion */
 .nav-user { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; }
 .nav-user strong { font-weight: 700; }
+
+/* ---------------- PANTALLA DE BARRAS ---------------- */
+.barra-alta { display: flex; flex-direction: column; gap: 16px; padding: 24px; }
+/* El alta entra en una sola fila mientras haya lugar; en el celular se apila */
+.alta-fila { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; }
+.alta-fila .field { flex: 1 1 220px; }
+.alta-fila .btn { flex: 0 0 auto; }
+
+#lista-barras { display: flex; flex-direction: column; gap: 16px; }
+.barra-card { display: flex; flex-direction: column; gap: 20px; padding: 24px; }
+/* Una barra cortada se ve apagada, pero se sigue leyendo y se puede tocar */
+.barra-card.is-cortada { opacity: .72; border-color: var(--border-strong); }
+
+.barra-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; }
+.barra-head .field { flex: 1 1 220px; }
+.barra-tipo { flex: 0 1 160px; }
+
+.barra-datos { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.barra-cajeros { display: flex; flex-direction: column; gap: 10px; }
+.cajeros-lista { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Cada cajero es un chip clickeable entero, no una casilla de 13px al lado
+   de un texto: atras de la barra se toca con el dedo y con apuro */
+.chk {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 44px; padding: 0 14px; border-radius: 6px;
+  background: var(--surface-2); border: 1px solid var(--border-strong);
+  font-size: 15px; cursor: pointer; user-select: none;
+}
+.chk:hover { background: var(--surface-3); }
+.chk input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+.chk:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.chk:has(input:focus-visible) { outline: 3px solid var(--accent-ring); outline-offset: 2px; }
+
+.barra-pie { display: flex; justify-content: flex-end; border-top: 1px solid var(--border); padding-top: 16px; }

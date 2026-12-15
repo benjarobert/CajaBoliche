@@ -11,10 +11,12 @@ const authService = require("./authService");
 async function listarProductos() {
   const pool = await getPool();
   const resultado = await pool.request().query(
-    `SELECT id, nombre, sabor, tamanio, categoria, precio, stock, barra
-       FROM producto
-      WHERE activo = 1
-      ORDER BY categoria, nombre`
+    `SELECT p.id, p.nombre, p.sabor, p.tamanio, p.categoria,
+            p.precio, p.stock, p.barra_id, b.nombre AS barra
+       FROM producto p
+       JOIN barra b ON b.id = p.barra_id
+      WHERE p.activo = 1
+      ORDER BY p.categoria, p.nombre`
   );
   return resultado.recordset;
 }

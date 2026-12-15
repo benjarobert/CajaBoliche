@@ -39,11 +39,14 @@ let cajas = [];
 // La vista v_caja_resumen llama caja_id a la clave de la caja, no id.
 const cajaActual = () => cajas.find((c) => c.caja_id === estado.cajaId) || null;
 
-// Cada barra vende lo suyo, mas lo que esta marcado como 'ambas'.
+// Cada barra vende lo suyo. Ya no hay un 'ambas' que mezcle catalogos: cada
+// barra es una fila de la tabla barra y tiene sus propios productos, con su
+// propio precio y su propio stock. Dos barras generales pueden vender el
+// mismo trago a precios distintos sin pisarse.
 function productosDeLaBarra() {
   const caja = cajaActual();
   if (!caja) return [];
-  return productos.filter((p) => p.barra === caja.barra || p.barra === "ambas");
+  return productos.filter((p) => p.barra_id === caja.barra_id);
 }
 
 function productosVisibles() {
@@ -100,7 +103,7 @@ function pintarNav() {
   const opciones = cajas
     .map(
       (c) =>
-        `<option value="${c.caja_id}" ${c.caja_id === estado.cajaId ? "selected" : ""}>Barra ${c.barra} · caja #${c.caja_id}</option>`
+        `<option value="${c.caja_id}" ${c.caja_id === estado.cajaId ? "selected" : ""}>${c.barra} · caja #${c.caja_id}</option>`
     )
     .join("");
 
